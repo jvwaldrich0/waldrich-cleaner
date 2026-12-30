@@ -129,7 +129,12 @@ private Q_SLOTS:
     }
     void deeperThanAPathCanBe()
     {
+        { QFile a("/proc/self/attr/current"); a.open(QIODevice::ReadOnly); qWarning("PROBE apparmor %s", a.readAll().constData()); }
+        { QFile m("/proc/self/mountinfo"); m.open(QIODevice::ReadOnly); for (const QByteArray &l : m.readAll().split('\n')) if (l.contains(" / ") || l.contains("/tmp") || l.contains("/dev/shm")) qWarning("PROBE mount %s", l.constData()); }
+        if (qEnvironmentVariableIsSet("PROBE_SHM")) {}
+        qputenv("TMPDIR", "/dev/shm");
         Tree tree;
+        qWarning("PROBE tree at %s", tree.path().c_str());
         tree.folder("t");
         const std::string part(200, 'd');
         Held::Fd at = tree.fd("t");
