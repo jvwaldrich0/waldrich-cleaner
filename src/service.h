@@ -8,7 +8,7 @@
 #include <QSettings>
 #include <QTimer>
 
-// What the window and Dynamic Island see of the free space, and the notices of the desktop. It only looks.
+// What the window and Waldrich Island see of the free space, and the notices of the desktop. It only looks.
 class Service : public QObject
 {
     Q_OBJECT

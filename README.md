@@ -60,7 +60,7 @@ A small service of your user, `waldrich-cleanerd`, looks at the free space every
 - None for disks that can only be read, images, snaps, and USB sticks that came full.
 - A click opens Waldrich Cleaner at that disk. *Preferences* turns the notices off.
 
-They are usual desktop notifications, so they need nothing else. With [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island), they show there. Plasma has a notice of its own for the same: if you get two, turn off one of them (*System Settings*, *Background Services*, *Free Space Notifier*).
+They are usual desktop notifications, so they need nothing else. With [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island), they show there. Plasma has a notice of its own for the same: if you get two, turn off one of them (*System Settings*, *Background Services*, *Free Space Notifier*).
 
 ## How fast, how light
 
