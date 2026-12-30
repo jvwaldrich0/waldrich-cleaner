@@ -634,7 +634,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     if (argc == 3 && !strcmp(argv[1], "--wipe")) {
         const std::string at = argv[2];
-        if (at.find("/vitro-cleaner-test-") == std::string::npos || access((at + "/made-by-this-test").c_str(), R_OK) != 0)
+        if (at.find("/waldrich-cleaner-test-") == std::string::npos || access((at + "/made-by-this-test").c_str(), R_OK) != 0)
             return 1;
         const std::atomic<bool> stop = false;
         const Held::Fd dir(Held::absolute(at + "/home/.local/share/Trash/files"));

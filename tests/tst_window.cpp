@@ -57,7 +57,7 @@ struct Open {
         house.check();
         desk.cleanup()->setEngine({u"/usr/bin/false"_s}); // never the real one
         engine.setInitialProperties({{u"desk"_s, QVariant::fromValue(&desk)}});
-        engine.loadFromModule("VitroCleaner", "Main");
+        engine.loadFromModule("WaldrichCleaner", "Main");
         window = qobject_cast<QQuickWindow *>(engine.rootObjects().value(0));
         if (!window || !QTest::qWaitForWindowExposed(window))
             qFatal("no window");

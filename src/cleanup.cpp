@@ -124,7 +124,7 @@ QString Cleanup::note(const QString &name, bool &unknown)
     case Media: return tr("What you listened to is downloaded again. What you saved to listen offline too.");
     case Sources: return tr("Packages that were built here and their sources. Changes that you made to them are lost.");
     }
-    return tr("Vitro Cleaner doesn't know it. Look inside first: some programs keep things here that they don't make again.");
+    return tr("Waldrich Cleaner doesn't know it. Look inside first: some programs keep things here that they don't make again.");
 }
 
 QString Cleanup::explain(Places::Why why, bool trash)
@@ -184,7 +184,7 @@ bool Cleanup::engine() const
         return true;
     Held::Entry entry;
     const Held::Fd folder(Held::absolute(ENGINE_DIR));
-    return folder >= 0 && Held::look(folder, "vitro-cleaner-engine", entry) && entry.regular() && entry.owner == 0 && !(entry.mode & 022) && (entry.mode & 0111);
+    return folder >= 0 && Held::look(folder, "waldrich-cleaner-engine", entry) && entry.regular() && entry.owner == 0 && !(entry.mode & 022) && (entry.mode & 0111);
 }
 
 void Cleanup::look()
@@ -405,7 +405,7 @@ void Cleanup::cleaned()
 
 void Cleanup::ask()
 {
-    QStringList command = m_engine.isEmpty() ? QStringList{u"/usr/bin/pkexec"_s, QStringLiteral(ENGINE_DIR "/vitro-cleaner-engine")} : m_engine;
+    QStringList command = m_engine.isEmpty() ? QStringList{u"/usr/bin/pkexec"_s, QStringLiteral(ENGINE_DIR "/waldrich-cleaner-engine")} : m_engine;
     if (m_wantPackages)
         command << u"packages"_s << QString::number(m_keep) << QString::number(quint64(m_now.packages.digest));
     if (m_wantLogs)

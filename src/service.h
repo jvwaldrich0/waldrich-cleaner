@@ -12,7 +12,7 @@
 class Service : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroCleaner")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Cleaner")
 
 public:
     using Source = std::function<QList<Disk>()>;

@@ -50,7 +50,7 @@ Q_SIGNALS:
 class Window : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroCleaner.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Cleaner.Window")
 
 public:
     QStringList shown;

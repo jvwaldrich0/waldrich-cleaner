@@ -28,7 +28,7 @@ Watch::Told told(const QSettings &settings)
 Service::Service(Source source, QObject *parent)
     : QObject(parent)
     , m_source(std::move(source))
-    , m_settings(QSettings::defaultFormat(), QSettings::UserScope, u"vitro-cleaner"_s, u"vitro-cleanerd"_s)
+    , m_settings(QSettings::defaultFormat(), QSettings::UserScope, u"waldrich-cleaner"_s, u"waldrich-cleanerd"_s)
     , m_watch(told(m_settings))
 {
     m_timer.setSingleShot(true);
@@ -98,10 +98,10 @@ void Service::Open(const QString &path)
 void Service::tell(const Disk &disk)
 {
     const QString title = (disk.level == Disk::VeryLow ? tr("Almost no space left: %1") : tr("Little space left: %1")).arg(Text::disk(disk.path));
-    const QString text = tr("%1 of %2 are free. Vitro Cleaner shows what takes the room.").arg(Text::size(disk.free), Text::size(disk.size)), open = tr("See what takes the room");
+    const QString text = tr("%1 of %2 are free. Waldrich Cleaner shows what takes the room.").arg(Text::size(disk.free), Text::size(disk.size)), open = tr("See what takes the room");
     auto call = QDBusMessage::createMethodCall(Bell, BellPath, Bell, u"Notify"_s);
-    const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(1))}, {u"category"_s, u"x-vitro.disk"_s}};
-    call << u"Vitro Cleaner"_s << 0u << QStringLiteral(APP_ID) << title << text.toHtmlEscaped() << QStringList{u"default"_s, open, u"open"_s, open} << hints << -1;
+    const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(1))}, {u"category"_s, u"x-waldrich.disk"_s}};
+    call << u"Cleaner"_s << 0u << QStringLiteral(APP_ID) << title << text.toHtmlEscaped() << QStringList{u"default"_s, open, u"open"_s, open} << hints << -1;
     auto *watch = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 10000), this);
     connect(watch, &QDBusPendingCallWatcher::finished, this, [this, watch, path = QString::fromUtf8(disk.path)] {
         const QDBusPendingReply<uint> reply = *watch;
