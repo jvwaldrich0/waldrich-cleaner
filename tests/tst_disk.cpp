@@ -4,6 +4,8 @@
 #include "tree.h"
 
 #include <QRandomGenerator>
+#include <cerrno>
+#include <cstring>
 
 class TestDisk : public QObject
 {
@@ -132,7 +134,13 @@ private Q_SLOTS:
         const std::string part(200, 'd');
         Held::Fd at = tree.fd("t");
         for (int i = 0; i < 60; ++i) { // 12,000 letters
-            QCOMPARE(mkdirat(at, part.c_str(), 0755), 0);
+            if (mkdirat(at, part.c_str(), 0755) != 0) {
+                // A security profile that checks every full path (AppArmor's docker-default on CI runners) refuses paths
+                // past its own limit. That is the host, not the scan, so only that refusal skips the test.
+                if (errno == ENAMETOOLONG)
+                    QSKIP("this host's security profile limits how long a path may be");
+                QFAIL(qPrintable(QStringLiteral("mkdirat at depth %1: %2").arg(i).arg(QString::fromLocal8Bit(strerror(errno)))));
+            }
             at = Held::Fd(openat(at, part.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
         }
         const int file = openat(at, "end", O_WRONLY | O_CREAT | O_CLOEXEC, 0644);
