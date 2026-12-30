@@ -1,3 +1,5 @@
+#include <cstring>
+#include <cerrno>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The sizes are those of du, whatever the names, links, holes and permissions.
 #include "scan.h"
@@ -132,8 +134,11 @@ private Q_SLOTS:
         const std::string part(200, 'd');
         Held::Fd at = tree.fd("t");
         for (int i = 0; i < 60; ++i) { // 12,000 letters
-            QCOMPARE(mkdirat(at, part.c_str(), 0755), 0);
+            const int r = mkdirat(at, part.c_str(), 0755);
+            if (r != 0) qWarning("PROBE mkdirat depth %d errno %d %s fd %d uid %d", i, errno, strerror(errno), int(at), int(getuid()));
+            QCOMPARE(r, 0);
             at = Held::Fd(openat(at, part.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+            if (int(at) < 0) qWarning("PROBE openat depth %d errno %d %s", i, errno, strerror(errno));
         }
         const int file = openat(at, "end", O_WRONLY | O_CREAT | O_CLOEXEC, 0644);
         QCOMPARE(write(file, "x", 1), 1);
