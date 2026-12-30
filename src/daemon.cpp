@@ -12,15 +12,15 @@ using namespace Qt::StringLiterals;
 int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
-    app.setApplicationName(u"vitro-cleanerd"_s);
+    app.setApplicationName(u"waldrich-cleanerd"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-cleaner_en.qm"_s)) // "1 file", "2 files"
+    if (plurals.load(u":/i18n/waldrich-cleaner_en.qm"_s)) // "1 file", "2 files"
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-cleaner"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-cleaner"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
     QCommandLineParser parser;
-    parser.setApplicationDescription(u"Tells when a disk is filling up, for Vitro Cleaner"_s);
+    parser.setApplicationDescription(u"Tells when a disk is filling up, for Waldrich Cleaner"_s);
     parser.addHelpOption();
     parser.addVersionOption();
     parser.process(app);

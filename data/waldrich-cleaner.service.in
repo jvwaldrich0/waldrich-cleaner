@@ -1,12 +1,12 @@
 [Unit]
-Description=Vitro Cleaner: says when a disk is filling up
+Description=Waldrich Cleaner: says when a disk is filling up
 # whatever ends it, it comes back
 StartLimitIntervalSec=0
 
 [Service]
 Type=dbus
 BusName=@APP_ID@
-ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-cleanerd
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-cleanerd
 Restart=always
 RestartSec=1
 NoNewPrivileges=yes

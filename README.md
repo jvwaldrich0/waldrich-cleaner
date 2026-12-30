@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Cleaner
+# Waldrich Cleaner
 
 **What takes the room on your disk, and what of it can go. For KDE Plasma 6, in dark and light glass.**
 
@@ -31,7 +31,7 @@ Nothing is ever cleaned by itself, at a certain time, or with a single click. Yo
 
 | | What | Where it goes |
 |---|---|---|
-| **Caches** | Each folder in `~/.cache`, with what you lose. Those that Vitro Cleaner doesn't know have a warning. Those of a program that is running stay. | To the trash. You can put them back. |
+| **Caches** | Each folder in `~/.cache`, with what you lose. Those that Waldrich Cleaner doesn't know have a warning. Those of a program that is running stay. | To the trash. You can put them back. |
 | **Trash** | What you choose of it, or all | Deleted for good |
 | **Old packages** | Of each package that pacman keeps, all but the last 3, 2 or 1 versions, as `paccache` does. The installed version always stays. | Deleted for good |
 | **Old logs** | Closed journals older than 90, 30, 14 or 7 days, by `journalctl --vacuum-time` | Deleted for good |
@@ -53,14 +53,14 @@ The window works without that program, and says what is missing. To install it:
 
 ## When a disk fills up
 
-A small service of your user, `vitro-cleanerd`, looks at the free space every 5 minutes, and every minute when little is missing to a limit. In between it doesn't wake up, and it never reads your files.
+A small service of your user, `waldrich-cleanerd`, looks at the free space every 5 minutes, and every minute when little is missing to a limit. In between it doesn't wake up, and it never reads your files.
 
 - **One notice** when less than a tenth of the disk is free and less than 10 GB, and one more below 3% and 2 GB.
 - **Not again** until there was clearly more room: one and a half times the limit.
 - None for disks that can only be read, images, snaps, and USB sticks that came full.
-- A click opens Vitro Cleaner at that disk. *Preferences* turns the notices off.
+- A click opens Waldrich Cleaner at that disk. *Preferences* turns the notices off.
 
-They are usual desktop notifications, so they need nothing else. With [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island), they show there. Plasma has a notice of its own for the same: if you get two, turn off one of them (*System Settings*, *Background Services*, *Free Space Notifier*).
+They are usual desktop notifications, so they need nothing else. With [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island), they show there. Plasma has a notice of its own for the same: if you get two, turn off one of them (*System Settings*, *Background Services*, *Free Space Notifier*).
 
 ## How fast, how light
 
@@ -68,7 +68,7 @@ An invented tree of 1,000,000 files in 11,000 folders, in memory, from the start
 
 | | Time | Processor | Memory at its peak |
 |---|---|---|---|
-| Vitro Cleaner | 0.4 to 0.5 s | 1.6 s | 210 MB |
+| Waldrich Cleaner | 0.4 to 0.5 s | 1.6 s | 210 MB |
 | Filelight 26 | 0.6 to 0.7 s | 2.5 s | 400 MB |
 | Disk Usage Analyzer (Baobab) | 3.1 to 4.1 s | 3.2 s | 474 MB |
 
@@ -79,7 +79,7 @@ An invented tree of 1,000,000 files in 11,000 folders, in memory, from the start
 
 ## Not here
 
-A chart of boxes, the length of files instead of the room they take, removing installed programs or packages that nobody needs, unused Flatpak runtimes, duplicate files, cleaning inside of programs (browser history, databases), wiping so that nothing can be recovered, cleaning at certain times, the trash of other disks, caches in other places than `~/.cache`, packages of other systems than those with pacman, and reading disks of the network in the list of disks. Formatting and resizing disks is what [Vitro Disks](https://github.com/jvwaldrich0/vitro-disks) does.
+A chart of boxes, the length of files instead of the room they take, removing installed programs or packages that nobody needs, unused Flatpak runtimes, duplicate files, cleaning inside of programs (browser history, databases), wiping so that nothing can be recovered, cleaning at certain times, the trash of other disks, caches in other places than `~/.cache`, packages of other systems than those with pacman, and reading disks of the network in the list of disks. Formatting and resizing disks is what [Waldrich Disks](https://github.com/jvwaldrich0/waldrich-disks) does.
 
 ## Install
 
@@ -87,8 +87,8 @@ You need Linux 5.8 or later, Qt 6.9 or later, KWindowSystem 6, CMake and a C++20
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem
-git clone https://github.com/jvwaldrich0/vitro-cleaner
-cd vitro-cleaner
+git clone https://github.com/jvwaldrich0/waldrich-cleaner
+cd waldrich-cleaner
 ./install.sh
 ./install.sh --engine   # to clean old packages and logs too; asks for your password
 ```
@@ -96,9 +96,9 @@ cd vitro-cleaner
 The first installs for your user only, in `~/.local`, and starts the service. The second puts the part that runs as root in `/usr/local`, where only root may write. It doesn't become the default app for folders or anything else. `./install.sh --remove` and `./install.sh --remove-engine` take them out.
 
 ```sh
-vitro-cleaner ~/Videos                  # what takes the room there
-vitro-cleaner --cleanup                 # what can be cleaned
-systemctl --user status vitro-cleaner   # is the service running
+waldrich-cleaner ~/Videos                  # what takes the room there
+waldrich-cleaner --cleanup                 # what can be cleaned
+systemctl --user status waldrich-cleaner   # is the service running
 ```
 
 ## Keyboard

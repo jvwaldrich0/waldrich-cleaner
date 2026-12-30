@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The part of Vitro Cleaner that runs as root, started by polkit (pkexec) for one task. It takes the name of an action and
+// The part of Waldrich Cleaner that runs as root, started by polkit (pkexec) for one task. It takes the name of an action and
 // two numbers, never a path or a command:
-//   vitro-cleaner-engine packages <1, 2 or 3 versions that stay> <digest> [logs <7, 14, 30 or 90 days> <digest>]
+//   waldrich-cleaner-engine packages <1, 2 or 3 versions that stay> <digest> [logs <7, 14, 30 or 90 days> <digest>]
 // It makes the list again, and deletes nothing when it isn't the one that was shown.
 #include "stale.h"
 
@@ -151,7 +151,7 @@ int main(int argc, char *argv[])
     umask(077);
     signal(SIGPIPE, SIG_IGN);
     if (geteuid() != 0 || getuid() != 0) {
-        fputs("vitro-cleaner-engine is started by Vitro Cleaner, through polkit.\n", stderr);
+        fputs("waldrich-cleaner-engine is started by Waldrich Cleaner, through polkit.\n", stderr);
         return 1;
     }
     if (chdir("/") != 0)
@@ -173,7 +173,7 @@ int main(int argc, char *argv[])
         tasks[i].choice = int(choice);
     }
     if (!fine || (count == 2 && tasks[0].packages == tasks[1].packages)) {
-        fputs("usage: vitro-cleaner-engine packages 1|2|3 DIGEST | logs 7|14|30|90 DIGEST\n", stderr);
+        fputs("usage: waldrich-cleaner-engine packages 1|2|3 DIGEST | logs 7|14|30|90 DIGEST\n", stderr);
         return 2;
     }
     int worst = 0;

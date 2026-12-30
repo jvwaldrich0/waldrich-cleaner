@@ -23,7 +23,7 @@ class Tree
 public:
     Tree()
     {
-        std::string name = (QDir(QDir::tempPath()).canonicalPath() + QStringLiteral("/vitro-cleaner-test-XXXXXX")).toStdString();
+        std::string name = (QDir(QDir::tempPath()).canonicalPath() + QStringLiteral("/waldrich-cleaner-test-XXXXXX")).toStdString();
         if (!mkdtemp(name.data()))
             qFatal("no folder for the test");
         m_path = name;
@@ -44,7 +44,7 @@ public:
 
     void check() const // or nothing goes on
     {
-        const std::string start = QDir(QDir::tempPath()).canonicalPath().toStdString() + "/vitro-cleaner-test-";
+        const std::string start = QDir(QDir::tempPath()).canonicalPath().toStdString() + "/waldrich-cleaner-test-";
         const char *home = getenv("HOME");
         QFile mark(QString::fromStdString(m_path + "/made-by-this-test"));
         if (!m_path.starts_with(start) || (home && std::string(home).starts_with(m_path)) || !mark.open(QIODevice::ReadOnly) || mark.readAll() != m_secret)

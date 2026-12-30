@@ -19,7 +19,7 @@ using namespace Qt::StringLiterals;
 class Door : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroCleaner.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Cleaner.Window")
 
 public:
     using QObject::QObject;
@@ -34,7 +34,7 @@ Q_SIGNALS:
 int main(int argc, char *argv[])
 {
     if (geteuid() == 0) {
-        fputs("Vitro Cleaner doesn't run as root. What needs that is done by a small part of it, which asks for the password.\n", stderr);
+        fputs("Waldrich Cleaner doesn't run as root. What needs that is done by a small part of it, which asks for the password.\n", stderr);
         return 1;
     }
     rlimit files; // a folder is held open for each level of a tree that is deleted
@@ -43,17 +43,17 @@ int main(int argc, char *argv[])
         setrlimit(RLIMIT_NOFILE, &files);
     }
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
-    app.setOrganizationName(u"vitro-cleaner"_s);
-    app.setApplicationName(u"vitro-cleaner"_s);
+    app.setOrganizationName(u"waldrich-cleaner"_s);
+    app.setApplicationName(u"waldrich-cleaner"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Cleaner"_s);
+    app.setApplicationDisplayName(u"Cleaner"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
 
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-cleaner_en.qm"_s)) // "1 file", "2 files"
+    if (plurals.load(u":/i18n/waldrich-cleaner_en.qm"_s)) // "1 file", "2 files"
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-cleaner"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-cleaner"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -77,7 +77,7 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{u"desk"_s, QVariant::fromValue(&desk)}});
-    engine.loadFromModule("VitroCleaner", "Main");
+    engine.loadFromModule("WaldrichCleaner", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     const auto come = [&](const QString &path) { QMetaObject::invokeMethod(engine.rootObjects().constFirst(), "come", QVariant(path)); };

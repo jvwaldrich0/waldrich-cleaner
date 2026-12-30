@@ -17,7 +17,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: (page === "cleanup" ? qsTr("Clean up") : page === "usage" && usage.folder.name ? usage.folder.name : qsTr("Disks")) + " — Vitro Cleaner"
+    title: (page === "cleanup" ? qsTr("Clean up") : page === "usage" && usage.folder.name ? usage.folder.name : qsTr("Disks")) + " — Cleaner"
     width: 1100
     height: 720
     minimumWidth: 340
@@ -65,7 +65,7 @@ Window {
     function confirm() { if (desk.cleanup.total.count > 0) confirmation.open = true; }
     function allow() {
         const command = "./install.sh --engine";
-        question.ask(qsTr("Old packages and logs"), qsTr("They belong to the system. A small part of Vitro Cleaner deletes them, as root and only with your password. It is installed apart, once, from the folder with the source of Vitro Cleaner:\n\n%1").arg(command), [{ name: qsTr("Copy the command"), glyph: "content-copy", act: () => desk.copy(command) }], "lock");
+        question.ask(qsTr("Old packages and logs"), qsTr("They belong to the system. A small part of Cleaner deletes them, as root and only with your password. It is installed apart, once, from the folder with the source of Cleaner:\n\n%1").arg(command), [{ name: qsTr("Copy the command"), glyph: "content-copy", act: () => desk.copy(command) }], "lock");
     }
     function cannot() {
         question.ask(qsTr("%n folder(s) can't be read", "", usage.unreadableCount), usage.unreadable.slice(0, 40).join("\n") + (usage.unreadableCount > 40 ? "\n…" : ""), [{ name: qsTr("Copy the list"), glyph: "content-copy", act: () => desk.copy(usage.unreadable.join("\n")) }], "lock");
