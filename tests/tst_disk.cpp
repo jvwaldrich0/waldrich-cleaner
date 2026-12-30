@@ -129,8 +129,8 @@ private Q_SLOTS:
     }
     void deeperThanAPathCanBe()
     {
-        { QFile a("/proc/self/attr/current"); a.open(QIODevice::ReadOnly); qWarning("PROBE apparmor %s", a.readAll().constData()); }
-        { QFile m("/proc/self/mountinfo"); m.open(QIODevice::ReadOnly); for (const QByteArray &l : m.readAll().split('\n')) if (l.contains(" / ") || l.contains("/tmp") || l.contains("/dev/shm")) qWarning("PROBE mount %s", l.constData()); }
+        { QFile a(QStringLiteral("/proc/self/attr/current")); a.open(QIODevice::ReadOnly); qWarning("PROBE apparmor %s", a.readAll().constData()); }
+        { QFile m(QStringLiteral("/proc/self/mountinfo")); m.open(QIODevice::ReadOnly); for (const QByteArray &l : m.readAll().split('\n')) if (l.contains(" / ") || l.contains("/tmp") || l.contains("/dev/shm")) qWarning("PROBE mount %s", l.constData()); }
         if (qEnvironmentVariableIsSet("PROBE_SHM")) {}
         qputenv("TMPDIR", "/dev/shm");
         Tree tree;
