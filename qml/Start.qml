@@ -18,7 +18,7 @@ Flickable {
         signal clicked
         property int columns: all.columns
         width: columns > 1 ? Math.floor((all.width - all.spacing * (columns - 1)) / columns) : all.width
-        height: disk ? 118 : 72
+        height: Theme.px(disk ? 118 : 72)
         radius: 18
         color: area.containsMouse ? Theme.hover : Theme.card
         border.width: activeFocus ? 2 : 1
@@ -33,16 +33,16 @@ Flickable {
         Accessible.onPressAction: clicked()
         Keys.onReturnPressed: clicked()
         Keys.onSpacePressed: clicked()
-        Rectangle { x: 16; y: 16; width: 40; height: 40; radius: 13; color: Qt.alpha(Theme.accent, 0.2); Glyph { anchors.centerIn: parent; name: card.glyph; size: 21; color: Theme.accent } }
-        Text { x: 70; y: 17; width: parent.width - 86; elide: Text.ElideMiddle; text: card.name; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } }
-        Text { x: 70; y: 38; width: parent.width - 86; elide: Text.ElideRight; text: card.note; textFormat: Text.PlainText; color: card.disk && card.disk.level === 2 ? Theme.danger : card.disk && card.disk.level === 1 ? Theme.warning : Theme.dim; font { pixelSize: 12; features: ({ "tnum": 1 }) } }
-        Meter { visible: !!card.disk; x: 16; y: 76; width: parent.width - 32; height: 10; part: card.disk ? card.disk.used / Math.max(1, card.disk.size) : 0; level: card.disk?.level ?? 0 }
-        Text { visible: !!card.disk; x: 16; y: 93; text: card.disk ? qsTr("%1 used").arg(start.app.desk.size(card.disk.used)) : ""; color: Theme.dim; font { pixelSize: 11; features: ({ "tnum": 1 }) } }
+        Rectangle { x: 16; y: Theme.px(16); width: Theme.px(40); height: width; radius: 13; color: Qt.alpha(Theme.accent, 0.2); Glyph { anchors.centerIn: parent; name: card.glyph; size: Theme.px(21); color: Theme.accent } }
+        Text { x: 30 + Theme.px(40); y: Theme.px(17); width: parent.width - x - 16; elide: Text.ElideMiddle; text: card.name; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(15); weight: Font.DemiBold } }
+        Text { x: 30 + Theme.px(40); y: Theme.px(38); width: parent.width - x - 16; elide: Text.ElideRight; text: card.note; textFormat: Text.PlainText; color: card.disk && card.disk.level === 2 ? Theme.danger : card.disk && card.disk.level === 1 ? Theme.warning : Theme.dim; font { pixelSize: Theme.px(12); features: ({ "tnum": 1 }) } }
+        Meter { visible: !!card.disk; x: 16; y: Theme.px(76); width: parent.width - 32; height: 10; part: card.disk ? card.disk.used / Math.max(1, card.disk.size) : 0; level: card.disk?.level ?? 0 }
+        Text { visible: !!card.disk; x: 16; y: Theme.px(93); text: card.disk ? qsTr("%1 used").arg(start.app.desk.size(card.disk.used)) : ""; color: Theme.dim; font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) } }
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: card.clicked() }
     }
     Column {
         id: all
-        readonly property int columns: width > 620 ? 2 : 1
+        readonly property int columns: width > Theme.px(620) ? 2 : 1
         width: parent.width
         spacing: 12
         Flow {

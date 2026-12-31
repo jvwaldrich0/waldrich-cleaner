@@ -24,9 +24,9 @@ Sheet {
     onDismissed: app.rest()
     Repeater {
         model: sheet.lines
-        Text { required property string modelData; width: parent.width; wrapMode: Text.Wrap; text: modelData; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
+        Text { required property string modelData; width: parent.width; wrapMode: Text.Wrap; text: modelData; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
     }
-    Text { visible: sheet.deleted && sheet.result.freed < 0.5 * ((sheet.result.trashBytes ?? 0) + (sheet.result.packagesBytes ?? 0) + (sheet.result.logsBytes ?? 0)); width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.1; text: qsTr("Less room came back than was deleted: other programs wrote meanwhile, still have some of the files open, or a snapshot of the disk keeps them."); color: Theme.dim; font.pixelSize: 12 }
+    Text { visible: sheet.deleted && sheet.result.freed < 0.5 * ((sheet.result.trashBytes ?? 0) + (sheet.result.packagesBytes ?? 0) + (sheet.result.logsBytes ?? 0)); width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.1; text: qsTr("Less room came back than was deleted: other programs wrote meanwhile, still have some of the files open, or a snapshot of the disk keeps them."); color: Theme.dim; font.pixelSize: Theme.px(12) }
     Rectangle {
         visible: sheet.stayed.length > 0
         width: parent.width
@@ -40,10 +40,10 @@ Sheet {
             y: 11
             width: parent.width - 26
             spacing: 6
-            Text { width: parent.width; text: qsTr("What stayed, and why"); color: Theme.text; font { pixelSize: 13; weight: Font.DemiBold } }
+            Text { width: parent.width; text: qsTr("What stayed, and why"); color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.DemiBold } }
             Repeater {
                 model: sheet.stayed.slice(0, 100)
-                Text { required property var modelData; width: column.width; wrapMode: Text.Wrap; text: modelData.name + ": " + modelData.why; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+                Text { required property var modelData; width: column.width; wrapMode: Text.Wrap; text: modelData.name + ": " + modelData.why; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
             }
         }
     }

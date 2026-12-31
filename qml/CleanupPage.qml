@@ -101,7 +101,7 @@ Item {
             id: box
             y: 8
             width: parent.width
-            height: Math.max(58, words.height + 22 + (extra.visible ? extra.height + 10 : 0))
+            height: Math.max(22 + Theme.px(36), words.height + 22 + (extra.visible ? extra.height + 10 : 0))
             radius: 16
             color: over.containsMouse && head.count ? Theme.hover : Theme.card
             border.width: head.current ? 1.5 : 1
@@ -112,35 +112,35 @@ Item {
             Accessible.description: note.text
             Accessible.onPressAction: head.enter()
             MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; onClicked: head.enter() }
-            Rectangle { x: 12; y: 11; width: 36; height: 36; radius: 12; color: Qt.alpha(Theme.accent, 0.18); Glyph { anchors.centerIn: parent; name: head.about.glyph; size: 19; color: Theme.accent } }
+            Rectangle { x: 12; y: 11; width: Theme.px(36); height: width; radius: 12; color: Qt.alpha(Theme.accent, 0.18); Glyph { anchors.centerIn: parent; name: head.about.glyph; size: Theme.px(19); color: Theme.accent } }
             Column {
                 id: words
-                x: 60
+                x: 24 + Theme.px(36)
                 y: 11
                 width: parent.width - x - right.width - 20
                 spacing: 2
-                Text { width: parent.width; elide: Text.ElideRight; text: head.about.title; color: Theme.text; font { pixelSize: 14; weight: Font.DemiBold } }
-                Text { id: note; width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.1; text: head.data_.why || head.about.note; textFormat: Text.PlainText; color: head.data_.why && !head.data_.missing ? Theme.warning : Theme.dim; font.pixelSize: 12 }
+                Text { width: parent.width; elide: Text.ElideRight; text: head.about.title; color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.DemiBold } }
+                Text { id: note; width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.1; text: head.data_.why || head.about.note; textFormat: Text.PlainText; color: head.data_.why && !head.data_.missing ? Theme.warning : Theme.dim; font.pixelSize: Theme.px(12) }
             }
             Row {
                 id: right
                 anchors { right: parent.right; rightMargin: 12 }
-                y: 15
+                y: 11 + Theme.px(4)
                 spacing: 8
-                Text { id: sum; height: 28; verticalAlignment: Text.AlignVCenter; text: head.data_.why ? "" : page.desk.size(head.data_.bytes ?? 0); color: Theme.text; font { pixelSize: 14; weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
+                Text { id: sum; height: Theme.px(28); verticalAlignment: Text.AlignVCenter; text: head.data_.why ? "" : page.desk.size(head.data_.bytes ?? 0); color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
                 GlyphButton { visible: head.count > 0; glyph: "keyboard-arrow-down"; label: page.open[head.kind] ? qsTr("Hide the list") : qsTr("Show what it is"); rotation: page.open[head.kind] ? 180 : 0; Behavior on rotation { NumberAnimation { duration: Theme.calm } } onClicked: head.enter() }
-                Tick { visible: head.kind !== "cache" && head.count > 0; y: 4; enabled: head.can; on: head.on; some: head.kind === "trash" && page.total.trashCount > 0; label: head.kind === "trash" ? qsTr("Everything in the trash") : head.about.title; onToggled: head.flip() }
+                Tick { visible: head.kind !== "cache" && head.count > 0; y: Theme.px(4); enabled: head.can; on: head.on; some: head.kind === "trash" && page.total.trashCount > 0; label: head.kind === "trash" ? qsTr("Everything in the trash") : head.about.title; onToggled: head.flip() }
             }
             Flow {
                 id: extra
                 visible: head.whole && !head.data_.why
-                x: 60
+                x: 24 + Theme.px(36)
                 y: words.y + words.height + 10
-                width: parent.width - 72
+                width: parent.width - x - 12
                 spacing: 8
-                Chip { id: pick; glyph: "settings"; implicitHeight: 26; text: head.kind === "packages" ? qsTr("Keep %n version(s) of each", "", head.data_.choice ?? 0) : qsTr("Keep the last %n day(s)", "", head.data_.choice ?? 0); onClicked: page.choices(head.kind, page.app.below(pick)) }
-                Text { height: 26; verticalAlignment: Text.AlignVCenter; text: head.count ? qsTr("%n file(s)", "", head.count) + " · " + qsTr("%1 stay").arg(page.desk.size(head.data_.kept ?? 0)) : qsTr("Nothing is that old"); color: Theme.dim; font.pixelSize: 12 }
-                PillButton { visible: head.locked && head.count > 0; implicitHeight: 26; glyph: "lock"; text: qsTr("Allow it…"); onClicked: page.app.allow() }
+                Chip { id: pick; glyph: "settings"; implicitHeight: Theme.px(26); text: head.kind === "packages" ? qsTr("Keep %n version(s) of each", "", head.data_.choice ?? 0) : qsTr("Keep the last %n day(s)", "", head.data_.choice ?? 0); onClicked: page.choices(head.kind, page.app.below(pick)) }
+                Text { height: Theme.px(26); verticalAlignment: Text.AlignVCenter; text: head.count ? qsTr("%n file(s)", "", head.count) + " · " + qsTr("%1 stay").arg(page.desk.size(head.data_.kept ?? 0)) : qsTr("Nothing is that old"); color: Theme.dim; font.pixelSize: Theme.px(12) }
+                PillButton { visible: head.locked && head.count > 0; implicitHeight: Theme.px(26); glyph: "lock"; text: qsTr("Allow it…"); onClicked: page.app.allow() }
             }
         }
     }
@@ -154,7 +154,7 @@ Item {
         readonly property bool on: single && page.cleanup.chosen[one.id] === true
         function flip() { if (single && !one.blocked) page.cleanup.choose(one.id, !on); }
         function enter() { flip(); }
-        height: Math.max(40, lines.height + 16)
+        height: Math.max(Theme.px(40), lines.height + 16)
         radius: 11
         color: on ? Qt.alpha(Theme.accent, Theme.dark ? 0.16 : 0.1) : area.containsMouse && single ? Theme.hover : "transparent"
         border.width: current ? 1.5 : 0
@@ -163,33 +163,33 @@ Item {
         Tick { id: tick; visible: thing.single; x: 20; anchors.verticalCenter: parent.verticalCenter; enabled: !thing.one.blocked; on: thing.on; label: thing.one.name; activeFocusOnTab: false; onToggled: thing.flip() }
         Column {
             id: lines
-            anchors { left: parent.left; leftMargin: 60; right: size.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
+            anchors { left: parent.left; leftMargin: 40 + Theme.px(20); right: size.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
             spacing: 2
             Row {
                 width: parent.width
                 spacing: 6
-                Text { width: Math.min(implicitWidth, parent.width - (warn.visible ? 22 : 0)); elide: Text.ElideMiddle; text: thing.one.name; textFormat: Text.PlainText; color: thing.one.blocked ? Theme.dim : Theme.text; font.pixelSize: 13 }
-                Glyph { id: warn; visible: thing.one.unknown === true || thing.one.unreadable === true; size: 15; name: "warning"; color: Theme.warning }
+                Text { width: Math.min(implicitWidth, parent.width - (warn.visible ? 7 + Theme.px(15) : 0)); elide: Text.ElideMiddle; text: thing.one.name; textFormat: Text.PlainText; color: thing.one.blocked ? Theme.dim : Theme.text; font.pixelSize: Theme.px(13) }
+                Glyph { id: warn; visible: thing.one.unknown === true || thing.one.unreadable === true; size: Theme.px(15); name: "warning"; color: Theme.warning }
             }
-            Text { width: parent.width; visible: text !== ""; wrapMode: Text.Wrap; maximumLineCount: 3; elide: Text.ElideRight; lineHeight: 1.08; text: thing.one.blocked || [thing.one.note, thing.one.unreadable ? qsTr("Parts of it can't be read, so it's bigger than that.") : "", thing.kind === "trash" && thing.one.when ? page.desk.date(thing.one.when) : "", thing.kind === "logs" ? qsTr("From %1").arg(page.desk.date(thing.one.when)) : ""].filter(t => t).join(" · "); textFormat: Text.PlainText; color: thing.one.blocked ? Theme.warning : Theme.dim; font.pixelSize: 11 }
+            Text { width: parent.width; visible: text !== ""; wrapMode: Text.Wrap; maximumLineCount: 3; elide: Text.ElideRight; lineHeight: 1.08; text: thing.one.blocked || [thing.one.note, thing.one.unreadable ? qsTr("Parts of it can't be read, so it's bigger than that.") : "", thing.kind === "trash" && thing.one.when ? page.desk.date(thing.one.when) : "", thing.kind === "logs" ? qsTr("From %1").arg(page.desk.date(thing.one.when)) : ""].filter(t => t).join(" · "); textFormat: Text.PlainText; color: thing.one.blocked ? Theme.warning : Theme.dim; font.pixelSize: Theme.px(11) }
         }
-        Text { id: size; anchors { right: see.visible ? see.left : parent.right; rightMargin: see.visible ? 6 : 16; verticalCenter: parent.verticalCenter } text: page.desk.size(thing.one.bytes); color: Theme.text; font { pixelSize: 13; features: ({ "tnum": 1 }) } }
-        GlyphButton { id: see; visible: thing.single; anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter } glyph: "open-in-new"; size: 15; activeFocusOnTab: false; label: qsTr("Look inside"); onClicked: page.cleanup.showCache(thing.one.id) }
+        Text { id: size; anchors { right: see.visible ? see.left : parent.right; rightMargin: see.visible ? 6 : 16; verticalCenter: parent.verticalCenter } text: page.desk.size(thing.one.bytes); color: Theme.text; font { pixelSize: Theme.px(13); features: ({ "tnum": 1 }) } }
+        GlyphButton { id: see; visible: thing.single; anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter } glyph: "open-in-new"; size: Theme.px(15); activeFocusOnTab: false; label: qsTr("Look inside"); onClicked: page.cleanup.showCache(thing.one.id) }
     }
 
     Rectangle { // what is chosen
         id: bar
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
         visible: page.cleanup.looked
-        height: 52
+        height: Theme.px(52)
         radius: 16
         color: Theme.card
         border.color: Theme.edge
         Column {
             anchors { left: parent.left; leftMargin: 16; right: act.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
             spacing: 1
-            Text { width: parent.width; elide: Text.ElideRight; text: page.cleanup.cleaning ? qsTr("Cleaning…") : page.cleanup.busy ? qsTr("Looking…") : page.total.count ? qsTr("Chosen: %1").arg(page.desk.size(page.total.all)) : qsTr("Nothing is chosen"); color: Theme.text; font { pixelSize: 14; weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
-            Text { visible: text !== ""; width: parent.width; elide: Text.ElideMiddle; text: page.cleanup.cleaning ? page.cleanup.doing : page.total.count ? [page.total.caches ? qsTr("%1 to the trash").arg(page.desk.size(page.total.caches)) : "", page.total.deleted ? qsTr("%1 for good").arg(page.desk.size(page.total.deleted)) : ""].filter(t => t).join(" · ") : qsTr("Choose what may go. You see it all again before."); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
+            Text { width: parent.width; elide: Text.ElideRight; text: page.cleanup.cleaning ? qsTr("Cleaning…") : page.cleanup.busy ? qsTr("Looking…") : page.total.count ? qsTr("Chosen: %1").arg(page.desk.size(page.total.all)) : qsTr("Nothing is chosen"); color: Theme.text; font { pixelSize: Theme.px(14); weight: Font.DemiBold; features: ({ "tnum": 1 }) } }
+            Text { visible: text !== ""; width: parent.width; elide: Text.ElideMiddle; text: page.cleanup.cleaning ? page.cleanup.doing : page.total.count ? [page.total.caches ? qsTr("%1 to the trash").arg(page.desk.size(page.total.caches)) : "", page.total.deleted ? qsTr("%1 for good").arg(page.desk.size(page.total.deleted)) : ""].filter(t => t).join(" · ") : qsTr("Choose what may go. You see it all again before."); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11) }
         }
         PillButton {
             id: act

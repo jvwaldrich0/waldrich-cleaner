@@ -18,7 +18,7 @@ Flickable {
         property bool on: false
         signal clicked
         width: all.width
-        height: 34
+        height: Theme.px(34)
         radius: 10
         color: on ? Qt.alpha(Theme.accent, Theme.dark ? 0.26 : 0.18) : area.containsMouse ? Theme.hover : "transparent"
         border.width: activeFocus ? 2 : 0
@@ -30,11 +30,11 @@ Flickable {
         Accessible.onPressAction: clicked()
         Keys.onSpacePressed: clicked()
         Keys.onReturnPressed: clicked()
-        Glyph { x: 9; y: 9; size: 16; name: row.glyph; color: row.on ? Theme.accent : Theme.dim }
-        Text { x: 34; width: parent.width - 44; height: 34; verticalAlignment: Text.AlignVCenter; elide: Text.ElideMiddle; text: row.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
+        Glyph { x: 9; y: (Theme.px(34) - height) / 2; size: Theme.px(16); name: row.glyph; color: row.on ? Theme.accent : Theme.dim }
+        Text { x: 18 + Theme.px(16); width: parent.width - x - 10; height: Theme.px(34); verticalAlignment: Text.AlignVCenter; elide: Text.ElideMiddle; text: row.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: row.clicked() }
     }
-    component Head: Text { width: all.width; height: 34; leftPadding: 10; bottomPadding: 6; verticalAlignment: Text.AlignBottom; elide: Text.ElideRight; color: Theme.dim; font { pixelSize: 11; weight: Font.DemiBold } }
+    component Head: Text { width: all.width; height: Theme.px(34); leftPadding: 10; bottomPadding: 6; verticalAlignment: Text.AlignBottom; elide: Text.ElideRight; color: Theme.dim; font { pixelSize: Theme.px(11); weight: Font.DemiBold } }
 
     Column {
         id: all
@@ -48,14 +48,14 @@ Flickable {
             Row_ {
                 id: disk
                 required property var modelData
-                height: 58
+                height: Theme.px(58)
                 glyph: modelData.removable ? "usb" : "hard-drive"
                 name: modelData.name
                 Accessible.description: free.text
                 on: side.app.page === "usage" && side.app.usage.root === modelData.path
                 onClicked: side.app.read(modelData.path)
-                Meter { x: 34; y: 32; width: parent.width - 46; height: 4; part: disk.modelData.used / Math.max(1, disk.modelData.size); level: disk.modelData.level }
-                Text { id: free; x: 34; y: 39; width: parent.width - 44; elide: Text.ElideRight; text: disk.modelData.readOnly ? qsTr("Read only") : qsTr("%1 free").arg(side.app.desk.size(disk.modelData.free)); textFormat: Text.PlainText; color: disk.modelData.level === 2 ? Theme.danger : disk.modelData.level === 1 ? Theme.warning : Theme.dim; font { pixelSize: 11; features: ({ "tnum": 1 }) } }
+                Meter { x: 18 + Theme.px(16); y: Theme.px(32); width: parent.width - x - 12; height: 4; part: disk.modelData.used / Math.max(1, disk.modelData.size); level: disk.modelData.level }
+                Text { id: free; x: 18 + Theme.px(16); y: Theme.px(39); width: parent.width - x - 10; elide: Text.ElideRight; text: disk.modelData.readOnly ? qsTr("Read only") : qsTr("%1 free").arg(side.app.desk.size(disk.modelData.free)); textFormat: Text.PlainText; color: disk.modelData.level === 2 ? Theme.danger : disk.modelData.level === 1 ? Theme.warning : Theme.dim; font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) } }
             }
         }
         Row_ { glyph: "folder-open"; name: qsTr("Another folder…"); onClicked: side.app.pickFolder() }
