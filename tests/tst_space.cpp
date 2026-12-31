@@ -26,7 +26,7 @@ static Disk disk(const char *path, qint64 size, qint64 free, bool removable = fa
     return out;
 }
 
-class Desktop : public QObject // shows the notices
+class Notices : public QObject // shows the notices
 {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.freedesktop.Notifications")
@@ -62,7 +62,7 @@ public Q_SLOTS:
 class TestSpace : public QObject
 {
     Q_OBJECT
-    Desktop m_desktop;
+    Notices m_desktop;
     Window m_window;
 
 private Q_SLOTS:

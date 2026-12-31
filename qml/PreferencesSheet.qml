@@ -11,7 +11,7 @@ Sheet {
     subtitle: "Cleaner " + Qt.application.version
     onAccepted: open = false
     onDismissed: app.rest()
-    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
     Rectangle {
         width: parent.width
         height: inside.height + 24
@@ -26,8 +26,8 @@ Sheet {
             spacing: 8
             Item {
                 width: parent.width
-                height: 24
-                Text { anchors { left: parent.left; right: notices.left; rightMargin: 8; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: qsTr("Tell me when a disk is filling up"); color: Theme.text; font.pixelSize: 13 }
+                height: Theme.px(24)
+                Text { anchors { left: parent.left; right: notices.left; rightMargin: 8; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: qsTr("Tell me when a disk is filling up"); color: Theme.text; font.pixelSize: Theme.px(13) }
                 Toggle { id: notices; enabled: sheet.there; anchors { right: parent.right; verticalCenter: parent.verticalCenter } label: qsTr("Tell me when a disk is filling up"); on: sheet.app.desk.state.notices === true; onToggled: on => sheet.app.desk.tell("SetNotices", [on]) }
             }
             Words { text: sheet.there ? qsTr("Once below a tenth or 10 GB, whichever is less, and once more below 3% or 2 GB. Not again until there was clearly more room.") : qsTr("The service of Cleaner isn't running, so nobody is watching the disks.") }

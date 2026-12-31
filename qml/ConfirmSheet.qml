@@ -43,20 +43,20 @@ Sheet {
             y: 11
             width: parent.width - 26
             spacing: 5
-            Text { width: parent.width; wrapMode: Text.Wrap; text: part.head; color: part.gone ? Theme.danger : Theme.text; font { pixelSize: 13; weight: Font.DemiBold } }
-            Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.1; text: part.words; color: Theme.dim; font.pixelSize: 12 }
+            Text { width: parent.width; wrapMode: Text.Wrap; text: part.head; color: part.gone ? Theme.danger : Theme.text; font { pixelSize: Theme.px(13); weight: Font.DemiBold } }
+            Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.1; text: part.words; color: Theme.dim; font.pixelSize: Theme.px(12) }
             Repeater {
                 model: part.rows.slice(0, 200)
                 Item {
                     id: line
                     required property var modelData
                     width: column.width
-                    height: 19
-                    Text { anchors { left: parent.left; right: bytes.left; rightMargin: 10 } elide: Text.ElideMiddle; text: line.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 12 }
-                    Text { id: bytes; anchors.right: parent.right; text: sheet.app.desk.size(line.modelData.bytes); color: Theme.dim; font { pixelSize: 12; features: ({ "tnum": 1 }) } }
+                    height: Theme.px(19)
+                    Text { anchors { left: parent.left; right: bytes.left; rightMargin: 10 } elide: Text.ElideMiddle; text: line.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(12) }
+                    Text { id: bytes; anchors.right: parent.right; text: sheet.app.desk.size(line.modelData.bytes); color: Theme.dim; font { pixelSize: Theme.px(12); features: ({ "tnum": 1 }) } }
                 }
             }
-            Text { visible: part.rows.length > 200; text: qsTr("and %1 more").arg(sheet.app.desk.number(part.rows.length - 200)); color: Theme.dim; font.pixelSize: 12 }
+            Text { visible: part.rows.length > 200; text: qsTr("and %1 more").arg(sheet.app.desk.number(part.rows.length - 200)); color: Theme.dim; font.pixelSize: Theme.px(12) }
         }
     }
     Part { gone: true; rows: sheet.names.filter(n => n.kind !== "cache"); head: qsTr("%1 deleted for good").arg(sheet.app.desk.size(sheet.total.deleted)); words: qsTr("This can't be undone.") + (sheet.total.packages || sheet.total.logs ? " " + qsTr("For the packages and logs, the system asks for your password.") : "") }

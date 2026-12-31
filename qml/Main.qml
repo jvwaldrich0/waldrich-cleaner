@@ -10,8 +10,8 @@ Window {
     property string page: "start" // or "usage", "cleanup"
     readonly property bool awake: visibility !== Window.Minimized && visibility !== Window.Hidden
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool compact: width < 760 // the side comes over it
-    readonly property int sideWidth: compact ? 0 : 222
+    readonly property bool compact: width < Theme.px(760) // the side comes over it
+    readonly property int sideWidth: compact ? 0 : Theme.px(222)
     readonly property bool sheetOpen: [preferences, confirmation, outcome, question, picker, drawer].some(s => s.open)
     property bool hushed: false // what can't be read was seen
 
@@ -20,8 +20,8 @@ Window {
     title: (page === "cleanup" ? qsTr("Clean up") : page === "usage" && usage.folder.name ? usage.folder.name : qsTr("Disks")) + " — Cleaner"
     width: 1100
     height: 720
-    minimumWidth: 340
-    minimumHeight: 480
+    minimumWidth: Math.max(340, Theme.px(340))
+    minimumHeight: Math.max(480, Math.min(Theme.px(480), Screen.desktopAvailableHeight * 0.9))
     visible: true
     onActiveChanged: if (active) desk.refresh()
 
@@ -76,7 +76,7 @@ Window {
         sourceComponent: FolderDialog { title: qsTr("Choose a folder"); onAccepted: window.read(selectedFolder.toString()) }
     }
 
-    Component.onCompleted: { Theme.pace = desk.pace; rest(); }
+    Component.onCompleted: rest()
     Connections {
         target: window.usage
         function onFailed(text) { window.toast(text, "error"); }
@@ -133,7 +133,7 @@ Window {
                 window.startSystemMove();
         }
         onDoubleClicked: mouse => {
-            if (mouse.y < 48)
+            if (mouse.y < 18 + Theme.px(30))
                 window.filled ? window.showNormal() : window.showMaximized();
         }
     }
@@ -141,7 +141,7 @@ Window {
         id: beside
         active: !window.compact
         enabled: !window.sheetOpen // or Tab would leave the sheet
-        anchors { left: parent.left; leftMargin: 10; top: parent.top; topMargin: 50; bottom: parent.bottom; bottomMargin: 12 }
+        anchors { left: parent.left; leftMargin: 10; top: parent.top; topMargin: 36 + Theme.px(14); bottom: parent.bottom; bottomMargin: 12 }
         width: window.sideWidth - 20
         sourceComponent: Side { app: window }
     }
@@ -153,12 +153,12 @@ Window {
         Row { // where it is
             id: crumbs
             x: window.compact ? 78 : 4
-            height: 30
+            height: Theme.px(30)
             spacing: 0
             clip: true
             readonly property real room: tools.x - x - 8
             readonly property var all: window.page === "usage" && window.usage.ready ? window.usage.crumbs : [{ name: window.page === "cleanup" ? qsTr("Clean up") : window.page === "usage" ? window.usage.root : qsTr("Disks"), node: -1 }]
-            readonly property int most: window.compact ? 1 : width_ > 700 ? 4 : 2
+            readonly property int most: window.compact ? 1 : width_ > Theme.px(700) ? 4 : 2
             readonly property real width_: main.width
             Repeater {
                 model: crumbs.all.length > crumbs.most ? [Object.assign({ cut: true }, crumbs.all[crumbs.all.length - crumbs.most - 1]), ...crumbs.all.slice(-crumbs.most)] : crumbs.all
@@ -167,11 +167,11 @@ Window {
                     required property int index
                     required property var modelData
                     readonly property bool last: modelData.node === crumbs.all[crumbs.all.length - 1].node
-                    height: 30
-                    Glyph { visible: crumb.index > 0; anchors.verticalCenter: parent.verticalCenter; size: 18; name: "chevron-right"; color: Theme.faint }
+                    height: Theme.px(30)
+                    Glyph { visible: crumb.index > 0; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(18); name: "chevron-right"; color: Theme.faint }
                     Rectangle {
                         width: label.width + 12
-                        height: 30
+                        height: Theme.px(30)
                         radius: 9
                         color: over.containsMouse ? Theme.hover : "transparent"
                         border.width: activeFocus ? 2 : 0
@@ -181,7 +181,7 @@ Window {
                         Accessible.role: crumb.last ? Accessible.StaticText : Accessible.Button
                         Accessible.name: crumb.modelData.name
                         Accessible.onPressAction: if (!crumb.last) window.enter(crumb.modelData.node)
-                        Text { id: label; x: 6; width: Math.min(implicitWidth, crumb.last ? crumbs.room * (crumbs.all.length > 1 ? 0.45 : 0.95) : crumbs.room / (crumbs.most + 1.5)); height: 30; verticalAlignment: Text.AlignVCenter; elide: Text.ElideMiddle; text: crumb.modelData.cut ? "…" : crumb.modelData.name; textFormat: Text.PlainText; color: crumb.last ? Theme.text : Theme.dim; font { pixelSize: window.compact ? 14 : 16; weight: crumb.last ? Font.DemiBold : Font.Normal } }
+                        Text { id: label; x: 6; width: Math.min(implicitWidth, crumb.last ? crumbs.room * (crumbs.all.length > 1 ? 0.45 : 0.95) : crumbs.room / (crumbs.most + 1.5)); height: Theme.px(30); verticalAlignment: Text.AlignVCenter; elide: Text.ElideMiddle; text: crumb.modelData.cut ? "…" : crumb.modelData.name; textFormat: Text.PlainText; color: crumb.last ? Theme.text : Theme.dim; font { pixelSize: Theme.px(window.compact ? 14 : 16); weight: crumb.last ? Font.DemiBold : Font.Normal } }
                         MouseArea { id: over; anchors.fill: parent; enabled: !crumb.last; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: window.enter(crumb.modelData.node) }
                     }
                 }
@@ -201,7 +201,7 @@ Window {
         Rectangle { // what has to be known
             id: bar
             readonly property bool on: window.page === "usage" && window.usage.ready && window.usage.unreadableCount > 0 && !window.hushed
-            y: 42
+            y: 12 + Theme.px(30)
             width: parent.width
             height: on ? inside.height + 16 : 0
             Behavior on height { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } }
@@ -212,17 +212,17 @@ Window {
             border.color: Qt.alpha(Theme.warning, 0.35)
             Accessible.role: Accessible.AlertMessage
             Accessible.name: words.text
-            Glyph { x: 12; y: 10; size: 18; name: "warning"; color: Theme.warning }
+            Glyph { x: 12; y: 7 + (Theme.px(24) - height) / 2; size: Theme.px(18); name: "warning"; color: Theme.warning }
             Flow {
                 id: inside
-                x: 40
+                x: 22 + Theme.px(18)
                 y: 8
-                width: parent.width - 80
+                width: parent.width - x - 12 - Theme.px(28)
                 spacing: 8
-                Text { id: words; width: Math.min(implicitWidth, inside.width); height: Math.max(implicitHeight, 24); verticalAlignment: Text.AlignVCenter; wrapMode: Text.Wrap; text: qsTr("%n folder(s) can't be read, and what is in them isn't in the sizes.", "", window.usage.unreadableCount); color: Theme.text; font.pixelSize: 12 }
-                PillButton { implicitHeight: 24; text: qsTr("Which ones"); onClicked: window.cannot() }
+                Text { id: words; width: Math.min(implicitWidth, inside.width); height: Math.max(implicitHeight, Theme.px(24)); verticalAlignment: Text.AlignVCenter; wrapMode: Text.Wrap; text: qsTr("%n folder(s) can't be read, and what is in them isn't in the sizes.", "", window.usage.unreadableCount); color: Theme.text; font.pixelSize: Theme.px(12) }
+                PillButton { implicitHeight: Theme.px(24); text: qsTr("Which ones"); onClicked: window.cannot() }
             }
-            GlyphButton { anchors { right: parent.right; rightMargin: 6 } y: 5; glyph: "close"; label: qsTr("I saw it"); onClicked: window.hushed = true }
+            GlyphButton { anchors { right: parent.right; rightMargin: 6 } y: 7 + (Theme.px(24) - height) / 2; glyph: "close"; label: qsTr("I saw it"); onClicked: window.hushed = true }
         }
         Item {
             anchors { fill: parent; topMargin: bar.y + bar.height + (bar.height > 0 ? 8 : 0) }
@@ -231,7 +231,7 @@ Window {
             Loader { id: cleaning; anchors.fill: parent; active: window.page === "cleanup" || item; visible: window.page === "cleanup"; sourceComponent: CleanupPage { app: window } }
         }
     }
-    WindowButtons { x: 18; y: 17.5; window: window }
+    WindowButtons { x: 18; y: 2.5 + Theme.px(15); window: window }
 
     Item { // the side over a narrow window
         id: drawer
@@ -249,7 +249,7 @@ Window {
         Rectangle {
             x: parent.width - width * drawer.shown - 8
             y: 8
-            width: 262
+            width: Math.min(parent.width - 16, Theme.px(262))
             height: parent.height - 16
             radius: 16
             opacity: drawer.shown
@@ -259,7 +259,7 @@ Window {
             Loader { id: over; active: drawer.visible; anchors { fill: parent; margins: 12 } sourceComponent: Side { app: window } }
         }
     }
-    Toast { id: note; z: 60; lift: 66 }
+    Toast { id: note; z: 60; lift: 14 + Theme.px(52) }
     PreferencesSheet { id: preferences; app: window; z: 10 }
     ConfirmSheet { id: confirmation; app: window }
     ResultSheet { id: outcome; app: window }

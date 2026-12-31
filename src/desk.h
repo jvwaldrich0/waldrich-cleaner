@@ -12,7 +12,6 @@ class Desk : public QObject
     QML_ANONYMOUS
     Q_PROPERTY(Usage *usage READ usage CONSTANT)
     Q_PROPERTY(Cleanup *cleanup READ cleanup CONSTANT)
-    Q_PROPERTY(qreal pace READ pace CONSTANT)
     Q_PROPERTY(QString home READ home CONSTANT)
     Q_PROPERTY(QVariantList disks READ disks NOTIFY disksChanged) // [{path, name, size, used, free, level, removable, readOnly}]
     Q_PROPERTY(QVariantMap state READ state NOTIFY stateChanged) // of the service, empty without it
@@ -22,7 +21,6 @@ public:
     explicit Desk(const QString &home = {}, Source source = nullptr, QObject *parent = nullptr); // home: of the tests
     Usage *usage() { return &m_usage; }
     Cleanup *cleanup() { return &m_cleanup; }
-    qreal pace() const;
     QString home() const { return QString::fromStdString(m_home.path); }
     QVariantList disks() const { return m_disks; }
     QVariantMap state() const { return m_state; }
